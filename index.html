@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATom Prompts — free AI prompt library, rewritten for each tool</title>
+<meta name="description" content="A free, curated library of AI prompts rewritten for each tool: ChatGPT, Claude, Gemini, Midjourney, Veo and more. Copy, paste, fill the brackets, ship.">
+<meta property="og:title" content="ATom Prompts — prompts that pull their weight">
+<meta property="og:description" content="Free curated AI prompts, tuned per tool. No accounts, no tracking.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230a0b0e'/%3E%3Ctext x='16' y='22' font-family='monospace' font-size='12' fill='%23e6b450' text-anchor='middle'%3EAP%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0b0e;--panel:rgba(255,255,255,.03);--panel2:rgba(255,255,255,.06);--line:rgba(255,255,255,.09);--line2:rgba(230,180,80,.35);--text:#ece9e2;--muted:#9b968b;--dim:#6d6960;--accent:#e6b450;--accent-soft:rgba(230,180,80,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--text);font-family:'Inter',system-ui,sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(18px,4vw,48px)}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px 0;background:rgba(10,11,14,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:15px}
+.mark{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--panel2);border:1px solid var(--line);font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--accent)}
+.pow{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--dim);letter-spacing:.5px}
+.hero{padding:58px 0 8px}
+h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,5.5vw,58px);line-height:1.05;letter-spacing:-.02em;font-weight:700}
+h1 i{font-style:italic;color:var(--accent);font-weight:500}
+.lead{color:var(--muted);max-width:640px;margin-top:14px;font-size:15.5px}
+.count{display:inline-flex;gap:8px;align-items:center;margin-top:20px;font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:var(--panel)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:28px 0 22px;padding:12px 0;position:sticky;top:61px;background:rgba(10,11,14,.88);backdrop-filter:blur(14px);z-index:15;border-bottom:1px solid var(--line)}
+#q{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:11px 16px;color:var(--text);font:inherit;font-size:14px;outline:none;transition:border-color .2s}
+#q:focus{border-color:var(--line2)}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chips button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--muted);font:inherit;font-size:12.5px;cursor:pointer;transition:.2s}
+.chips button:hover{color:var(--text);border-color:var(--line2)}
+.chips button.on{background:var(--accent);color:#161206;border-color:var(--accent);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:16px;padding-bottom:64px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;transition:border-color .25s,background .25s}
+.card:hover{border-color:rgba(230,180,80,.28);background:var(--panel2)}
+.chead{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cat{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:1.4px;color:var(--accent);text-transform:uppercase}
+.star{background:none;border:0;color:var(--dim);font-size:17px;cursor:pointer;line-height:1;transition:.2s;padding:2px}
+.star:hover{color:var(--muted)}
+.star.onf{color:var(--accent)}
+.card h3{font-family:'Space Grotesk',sans-serif;font-size:17px;font-weight:600;margin-bottom:5px}
+.card>p{font-size:13px;color:var(--muted);margin-bottom:14px}
+.tools{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tools button{padding:5px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);font-family:'JetBrains Mono',monospace;font-size:10.5px;cursor:pointer;transition:.2s}
+.tools button:hover{color:var(--text)}
+.tools button.on{color:var(--accent);border-color:rgba(230,180,80,.4);background:var(--accent-soft)}
+.ptext{background:#0d0f13;border:1px solid var(--line);border-radius:12px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.65;color:#d8d4ca;white-space:pre-wrap;word-break:break-word;margin-bottom:14px;flex:1}
+.cfoot{display:flex;justify-content:space-between;align-items:center}
+.copy{background:var(--accent);color:#161206;border:0;border-radius:10px;padding:9px 18px;font:inherit;font-size:12.5px;font-weight:600;cursor:pointer;transition:.2s}
+.copy:hover{transform:translateY(-1px)}
+.hint{font-family:'JetBrains Mono',monospace;font-size:10px;color:var(--dim)}
+footer{border-top:1px solid var(--line);padding:26px 0 46px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--dim)}
+footer a{color:var(--muted)}footer a:hover{color:var(--accent)}
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--accent);color:#161206;padding:10px 20px;border-radius:12px;font-size:13px;font-weight:600;opacity:0;transition:.3s;z-index:50;pointer-events:none}
+#toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+.empty{color:var(--dim);font-size:14px;padding:34px 0;grid-column:1/-1}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><span class="mark">AP</span><span>ATom Prompts</span></div>
+  <span class="pow">powered by profitai.in</span>
+</header>
+
+<div class="hero">
+  <h1>Prompts that pull<br><i>their weight.</i></h1>
+  <p class="lead">A free, curated library of AI prompts, rewritten for each tool: ChatGPT, Claude, Gemini, Midjourney, Veo and more. Pick a tool on the card, copy, fill the [BRACKETS] with your details, ship.</p>
+  <span class="count"><span class="dot"></span><span id="pcount"></span></span>
+</div>
+
+<div class="bar">
+  <input id="q" type="search" placeholder="Search prompts…" autocomplete="off">
+  <div class="chips" id="cats"></div>
+</div>
+
+<div class="grid" id="grid"></div>
+
+<footer>
+  <span>Free forever. No accounts, no tracking.</span>
+  <span>Part of <a href="https://aicodedecode.github.io/portfolio/" target="_blank" rel="noopener">ATom Tools</a> · powered by profitai.in</span>
+</footer>
+</div>
+<div id="toast">Copied to clipboard</div>
+
+<script>
+var P=[
+{c:'Writing',t:'Rewrite in my voice',d:'Match your tone so the output reads like you wrote it.',base:`Here are 3 samples of my writing:\n\n[PASTE SAMPLES]\n\nLearn my voice: rhythm, word choice, how I open and close, where I use humor.\n\nThen rewrite the text below in exactly that voice. Keep every fact. Cut all filler. Never add a claim I didn't make.\n\nText to rewrite:\n[PASTE TEXT]`,v:[{n:'Claude',x:'Put the samples inside <style> tags and the draft inside <draft> tags. Before rewriting, have Claude list the voice rules it inferred, so you can correct them first.'},{n:'Gemini',x:'Also ask for a 3-bullet list of what changed in the rewrite, so you can spot drift fast.'}]},
+{c:'Writing',t:'Outline first, then draft',d:'Long-form without the mush: pick the angle before any prose.',base:`I'm writing a [FORMAT: blog post / newsletter / essay] about [TOPIC] for [AUDIENCE].\n\nStep 1: give me 3 outline options, each with a different core argument. One line per section.\n\nI'll pick one. Step 2: draft only the first section, with a concrete example in its first 100 words.\n\nWait for my approval before writing anything else.`,v:[{n:'ChatGPT',x:'Add: "Do not write the full piece until I explicitly approve the outline."'},{n:'Claude',x:'Add: "End every reply with Waiting on your pick, so we hold the one-step-at-a-time discipline."'}]},
+{c:'Writing',t:'Cold email that gets replies',d:'Under 90 words, one ask, zero flattery.',base:`Write a cold email under 90 words to [ROLE] at [COMPANY].\n\nRules:\n- Open with something specific and true about them or their work. No flattery.\n- One sentence on the problem I solve: [PROBLEM].\n- One clear, small ask.\n- No adjectives. No "hope this finds you well". Max one link.\n\nGive me 2 subject lines under 6 words each.`},
+{c:'Writing',t:'Cut it by a third',d:'Editing pass that kills hedges and throat-clearing.',base:`Edit the text below down to two-thirds of its length without losing a single fact.\n\nRules: kill hedges ("might", "somewhat", "quite"), kill throat-clearing openers, one idea per sentence, verbs over nominalizations.\n\nShow the edited version first. Then list the 3 worst writing habits you found in it, so I can fix them at the source.\n\nText:\n[PASTE]`},
+{c:'Coding',t:'Severity-ranked code review',d:'Real problems only, ranked P1 to P3, with minimal fixes.',base:`Review this code for real problems only.\n\nRank every finding:\n- P1: breaks something today\n- P2: will cost time or money later\n- P3: style. Skip these unless they'd confuse a new teammate.\n\nFor each finding: the line, why it matters, the minimal fix. No praise. No summary of what the code does.\n\nCode:\n[PASTE]`,v:[{n:'Claude',x:'Add: "Re-read the code once before answering, and label each finding confident or guessing."'}]},
+{c:'Coding',t:'Debug like a senior',d:'Hypotheses ranked, cheapest test first, fixes only after proof.',base:`Bug: [SYMPTOM]. What I already tried: [LIST].\n\nRelevant code or logs:\n[PASTE]\n\nGive me:\n1. Five hypotheses, ranked by likelihood\n2. The cheapest test that confirms or kills each one\n3. What you'd check first with only 10 minutes\n\nDo not propose fixes until a hypothesis is confirmed.`},
+{c:'Coding',t:'Map an unfamiliar codebase',d:'Entry points, data flow, the files that matter, the traps.',base:`I'm new to this repository. Map it for me:\n\n- Entry points\n- The main data flow, from input to output\n- The 5 files that matter most, and why each one\n- 3 traps a newcomer would fall into\n\nUse real file paths. Assume I can read code but can't read minds.`},
+{c:'Coding',t:'Tests that catch regressions',d:'Edge-case table first, then tests that cover every row.',base:`Before writing any tests for the function below, list its edge cases as a table: input, expected output, why the case is tricky.\n\nInclude the cases that would silently produce wrong output, not just the ones that crash.\n\nThen write tests covering every row of the table.\n\nFunction:\n[PASTE]`},
+{c:'Study',t:'Feynman, three levels',d:'Same concept at three depths, then a quiz that proves it.',base:`Explain [CONCEPT] three times:\n1. To a 10-year-old, with one everyday analogy\n2. To a first-year university student, with the actual mechanism\n3. To an expert who disagrees with the mainstream view, with the strongest counterargument\n\nThen give me 5 questions that test whether I actually understood, hardest last. Wait for my answers before revealing yours.`},
+{c:'Study',t:'Exam answer skeleton',d:'A memorisable frame: facts, one nuance, closing line.',base:`For the question "[QUESTION]" in the context of [EXAM OR SYLLABUS], give me a skeleton I can memorise:\n\n- One intro line\n- 4 body points, each with one citable fact, data point or example\n- One nuance most students miss\n- One closing line\n\nKeep the whole skeleton under 150 words. No full essay yet.`},
+{c:'Study',t:'Active recall sheet',d:'20 Q&A pairs from your notes, plus a revision schedule.',base:`Turn my notes below into 20 question-answer pairs:\n- 5 definitions\n- 5 why / causal\n- 5 compare and contrast\n- 5 application to a new situation\n\nEvery question must be answerable in one sentence. Put the hardest topics first.\n\nThen give me a 1-4-7-14 day revision schedule for this set.\n\nNotes:\n[PASTE]`},
+{c:'Study',t:'Socratic tutor',d:'Never tells you the answer; questions until it clicks.',base:`Teach me [TOPIC] the Socratic way.\n\nRules:\n- Never state the answer directly\n- Ask me one question at a time and wait\n- Correct my errors by asking what follows from them\n- Start by finding out what I already know\n- If I'm stuck twice on the same step, give the smallest possible hint`},
+{c:'Images',t:'Cinematic portrait',d:'Film-grade portrait with controlled light and lens.',base:'',v:[{n:'Midjourney',f:1,x:'cinematic portrait of [SUBJECT], [MOOD] lighting, shot on 85mm f/1.4, shallow depth of field, subtle rim light, film grain, color graded like [REFERENCE FILM] --ar 4:5 --style raw'},{n:'ChatGPT / DALL·E',f:1,x:'A portrait of [SUBJECT], lit with one soft key light from the left and a faint cool rim light from behind. Shallow depth of field, muted film-like color grade, eye-level shot, 4:5 crop. No text, no logos, no extra people.'}]},
+{c:'Images',t:'Clean product shot',d:'Catalog-grade product photo on a seamless backdrop.',base:'',v:[{n:'Midjourney',f:1,x:'product photography of [PRODUCT] on a seamless [COLOR] background, softbox key light from top left, subtle reflection under the product, tack sharp, commercial catalog style --ar 1:1 --style raw'},{n:'ChatGPT / DALL·E',f:1,x:'Studio product photo of [PRODUCT], centered on a plain [COLOR] backdrop. Soft, even lighting with one gentle highlight, slight floor reflection, no props, no text, square format.'}]},
+{c:'Images',t:'Style-locked character',d:'Same character across scenes: lock the anchors, vary the pose.',base:'',v:[{n:'Midjourney',f:1,x:'character sheet of [CHARACTER], [ART STYLE], full body, three-quarter view, plain background, locked details: [2-3 ANCHOR DETAILS like outfit, hair, one accessory], clean line art --ar 3:4 --style raw'},{n:'ChatGPT / DALL·E',f:1,x:'Illustration of [CHARACTER] in [ART STYLE]. Locked details that must stay identical in every image: [ANCHOR DETAILS]. Vary only the pose and the background. Plain background, no text.'}]},
+{c:'Video',t:'Cinematic shot spec',d:'One continuous shot with camera, light and audio fully specified.',base:'',v:[{n:'Veo',f:1,x:'A single continuous shot: [SCENE]. Camera: slow dolly-in at chest height. Lighting: [MOOD, e.g. low golden-hour sun with long shadows]. Audio: ambient only, no dialogue. Duration 8 seconds, 16:9, photorealistic, subtle film grain.'},{n:'Runway',f:1,x:'[SCENE]. Camera: slow push-in, chest height, no cuts. Lighting: [MOOD]. Keep motion smooth and slow. No morphing, no flicker, no text artifacts. 16:9.'}]},
+{c:'Video',t:'15-second hook',d:'Script the opening that stops the scroll.',base:`Write a 15-second opening for a video about [TOPIC] for [AUDIENCE].\n\nBeat 1 (0-3s): a claim or question that breaks the scroll\nBeat 2 (3-8s): the real cost of the problem\nBeat 3 (8-15s): promise the payoff, but don't deliver it yet\n\nMax 40 spoken words. No greetings. No "in this video".`},
+{c:'Video',t:'30-second reel storyboard',d:'Six shots, hook to CTA, captions under 8 words.',base:`Storyboard a 30-second vertical reel on [TOPIC].\n\n6 shots. For each: what is on screen (one line) plus the on-screen caption (max 8 words).\n\nStructure: 3s hook, 20s of value in three fast points, 7s CTA.\n\nAssume 9:16, burned-in captions, and a talking-head or hands-only shot style.`},
+{c:'Business',t:'One-page business plan',d:'Interviews you first, marks what is unknown instead of inventing it.',base:`Interview me with at most 8 questions about my idea: [IDEA].\n\nThen produce a one-page plan:\n- The problem, in one sentence\n- The wedge: the first small market we win completely\n- ICP\n- The one channel we would bet on, and why\n- Unit economics in one line\n\nIf a section can't be filled from my answers, write "unknown" instead of inventing it. No SWOT, no buzzwords.`},
+{c:'Business',t:'Pricing page copy',d:'Plans named after customers, objections answered per tier.',base:`Rewrite this pricing page for [PRODUCT]:\n\n[PASTE]\n\nFor each plan:\n- Name it after the customer, not the features\n- One line on who it's for\n- The 3 features that matter to that customer\n- The objection that tier's price answers\n\nKill every superlative. Keep the actual prices unchanged.`},
+{c:'Business',t:'Monthly investor update',d:'300 words, misses with evidence, asks with names.',base:`Draft my monthly investor update from these inputs:\n\n[METRICS AND NOTES]\n\nStructure:\n- Headline: the single most important number\n- 3 wins, each with evidence\n- 3 misses, each with what changes next month\n- Asks: specific, with the exact intro or help needed\n\nUnder 300 words. Plain language. No spin.`,v:[{n:'Claude',x:'Ask Claude to draft the misses section first, then the wins. It keeps the wins honest.'}]},
+{c:'Business',t:'Positioning line, pressure-tested',d:'Ten options, competitor claims killed, skeptic test on the top 3.',base:`I need a positioning line for [PRODUCT].\n\nStructure: "For [WHO] who [JOB TO BE DONE], [PRODUCT] is the [CATEGORY] that [KEY DIFFERENCE]."\n\nGenerate 10. Kill any that a competitor could also claim. Rank the rest.\n\nThen pressure-test your top 3: for each, write the sharpest one-line objection a skeptic would make.`}
+];
+
+var CATS=['All','Writing','Coding','Study','Images','Video','Business','Starred'];
+var FKEY='atom_prompts_favs';
+var favs={};try{favs=JSON.parse(localStorage.getItem(FKEY)||'{}')}catch(e){favs={}}
+var cat='All',q='',pick={};
+P.forEach(function(p,i){pick[i]=p.v&&p.v[0]&&p.v[0].f?0:-1});
+
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function cardText(p,i){
+  if(p.base){var sel=pick[i];return sel<0?p.base:p.base+'\n\nTool tip ('+p.v[sel].n+'):\n'+p.v[sel].x}
+  return p.v[pick[i]].x;
+}
+function chipLabel(p,i,k){if(p.base)return k<0?'Base':p.v[k].n;return p.v[k].n}
+
+function render(){
+  var g=document.getElementById('grid');g.innerHTML='';
+  var n=0;
+  P.forEach(function(p,i){
+    if(cat==='Starred'&&!favs[i])return;
+    if(cat!=='All'&&cat!=='Starred'&&p.c!==cat)return;
+    if(q){var hay=(p.t+' '+p.d+' '+p.c).toLowerCase();if(hay.indexOf(q)<0)return}
+    n++;
+    var el=document.createElement('article');el.className='card';
+    var chips='';
+    var opts=p.base?[-1].concat(p.v.map(function(v,k){return k})):p.v.map(function(v,k){return k});
+    opts.forEach(function(k){chips+='<button data-i="'+i+'" data-k="'+k+'" class="'+(pick[i]===k||(!p.base&&pick[i]===k)?'on':'')+'">'+esc(chipLabel(p,i,k))+'</button>'});
+    el.innerHTML='<div class="chead"><span class="cat">'+esc(p.c)+'</span><button class="star'+(favs[i]?' onf':'')+'" data-star="'+i+'" title="Star">'+(favs[i]?'★':'☆')+'</button></div>'
+      +'<h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p>'
+      +'<div class="tools">'+chips+'</div>'
+      +'<pre class="ptext">'+esc(cardText(p,i))+'</pre>'
+      +'<div class="cfoot"><button class="copy" data-copy="'+i+'">Copy</button><span class="hint">[BRACKETS] = your details</span></div>';
+    g.appendChild(el);
+  });
+  if(!n)g.innerHTML='<div class="empty">Nothing matches that. Try another word or category.</div>';
+  document.getElementById('pcount').textContent=P.length+' prompts · free forever';
+}
+
+var cw=document.getElementById('cats');
+cw.innerHTML=CATS.map(function(c){return '<button data-c="'+c+'"'+(c==='All'?' class="on"':'')+'>'+c+'</button>'}).join('');
+cw.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  cw.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');cat=b.dataset.c;render()});
+
+document.getElementById('q').addEventListener('input',function(e){q=e.target.value.trim().toLowerCase();render()});
+
+document.getElementById('grid').addEventListener('click',function(e){
+  var t=e.target;
+  if(t.classList.contains('tools')===false&&t.dataset.k!==undefined){
+    var i=+t.dataset.i;pick[i]=+t.dataset.k;
+    t.parentElement.querySelectorAll('button').forEach(function(x){x.classList.remove('on')});t.classList.add('on');
+    t.closest('.card').querySelector('.ptext').textContent=cardText(P[i],i);return;
+  }
+  if(t.dataset.star!==undefined){var j=+t.dataset.star;favs[j]=!favs[j];if(!favs[j])delete favs[j];
+    try{localStorage.setItem(FKEY,JSON.stringify(favs))}catch(err){}
+    t.textContent=favs[j]?'★':'☆';t.classList.toggle('onf',!!favs[j]);return;
+  }
+  if(t.dataset.copy!==undefined){
+    var m=+t.dataset.copy;
+    copyText(cardText(P[m],m));
+  }
+});
+
+function copyText(s){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(function(){toast()},function(){fallback(s)})}
+  else fallback(s);
+}
+function fallback(s){var ta=document.createElement('textarea');ta.value=s;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy')}catch(e){}document.body.removeChild(ta);toast()}
+var tt;function toast(){var el=document.getElementById('toast');el.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('show')},1400)}
+
+render();
+</script>
+
+</body>
+</html>
