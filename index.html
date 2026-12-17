@@ -135,9 +135,10 @@ function render(){
     if(q){var hay=(p.t+' '+p.d+' '+p.c).toLowerCase();if(hay.indexOf(q)<0)return}
     n++;
     var el=document.createElement('article');el.className='card';
+    var vs=p.v||[];
+    var opts=p.base?[-1].concat(vs.map(function(v,k){return k})):vs.map(function(v,k){return k});
     var chips='';
-    var opts=p.base?[-1].concat(p.v.map(function(v,k){return k})):p.v.map(function(v,k){return k});
-    opts.forEach(function(k){chips+='<button data-i="'+i+'" data-k="'+k+'" class="'+(pick[i]===k||(!p.base&&pick[i]===k)?'on':'')+'">'+esc(chipLabel(p,i,k))+'</button>'});
+    opts.forEach(function(k){chips+='<button data-i="'+i+'" data-k="'+k+'" class="'+(pick[i]===k?'on':'')+'">'+esc(chipLabel(p,i,k))+'</button>'});
     el.innerHTML='<div class="chead"><span class="cat">'+esc(p.c)+'</span><button class="star'+(favs[i]?' onf':'')+'" data-star="'+i+'" title="Star">'+(favs[i]?'★':'☆')+'</button></div>'
       +'<h3>'+esc(p.t)+'</h3><p>'+esc(p.d)+'</p>'
       +'<div class="tools">'+chips+'</div>'
